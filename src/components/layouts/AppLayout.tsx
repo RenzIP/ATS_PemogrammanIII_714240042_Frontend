@@ -20,6 +20,20 @@ export function AppLayout() {
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [])
 
+  useEffect(() => {
+    const originalOverflow = document.body.style.overflow
+
+    if (sidebarOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = originalOverflow
+    }
+
+    return () => {
+      document.body.style.overflow = originalOverflow
+    }
+  }, [sidebarOpen])
+
   return (
     <div className={`app-shell ${sidebarOpen ? 'sidebar-open' : ''}`}>
       <button
